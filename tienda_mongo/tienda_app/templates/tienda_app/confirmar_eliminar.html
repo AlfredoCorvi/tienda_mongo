@@ -1,0 +1,59 @@
+{% extends 'tienda_app/base.html' %}
+{% block titulo %}Eliminar {{ producto.nombre }} — TiendaMongo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-5">
+
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'lista' %}" style="color:var(--mongo-green);">Productos</a></li>
+        <li class="breadcrumb-item active">Eliminar</li>
+      </ol>
+    </nav>
+
+    <div class="card-mongo card border-danger" style="border:1px solid #ffcdd2 !important;">
+      <div class="card-header" style="background:#C62828;">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirmar eliminación
+      </div>
+      <div class="card-body p-4 text-center">
+        <div style="font-size:3.5rem;margin-bottom:1rem;">🗑️</div>
+        <h5 class="fw-bold mb-1">¿Eliminar este producto?</h5>
+        <p class="text-muted mb-3">Esta acción no se puede deshacer.</p>
+
+        <div class="p-3 rounded-3 mb-4 text-start" style="background:#fff3e0;border:1px solid #ffcc02;">
+          <div class="row g-1 small">
+            <div class="col-4 text-muted fw-semibold">SKU</div>
+            <div class="col-8"><code style="color:#1F6B3B;">{{ producto.sku }}</code></div>
+            <div class="col-4 text-muted fw-semibold">Nombre</div>
+            <div class="col-8 fw-bold">{{ producto.nombre }}</div>
+            <div class="col-4 text-muted fw-semibold">Categoría</div>
+            <div class="col-8">{{ producto.get_categoria_display }}</div>
+            <div class="col-4 text-muted fw-semibold">Precio</div>
+            <div class="col-8">${{ producto.precio }}</div>
+          </div>
+        </div>
+
+        <!-- Qué pasa en MongoDB -->
+        <div class="p-2 rounded-3 mb-4 text-start" style="background:#1E1E1E;font-family:'Consolas',monospace;font-size:.8rem;">
+          <div style="color:#6A9955;">// MongoDB ejecutará:</div>
+          <div style="color:#DCDCAA;">db.tienda_app_producto.deleteOne(</div>
+          <div style="color:#9CDCFE;">&nbsp;&nbsp;{ "_id": ObjectId("<span style="color:#CE9178;">{{ producto.pk }}</span>") }</div>
+          <div style="color:#DCDCAA;">)</div>
+        </div>
+
+        <form method="POST" class="d-flex gap-2 justify-content-center">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger px-4 fw-semibold">
+            <i class="bi bi-trash me-1"></i>Sí, eliminar
+          </button>
+          <a href="{% url 'lista' %}" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-x me-1"></i>Cancelar
+          </a>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

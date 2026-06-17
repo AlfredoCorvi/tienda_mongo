@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}TiendaMongo{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --mongo-green:      #13AA52;
+      --mongo-dark:       #1F6B3B;
+      --mongo-light:      #E8F5E9;
+      --mongo-accent:     #00ED64;
+      --sidebar-width:    220px;
+    }
+
+    body {
+      background: #F4F7F6;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    .navbar-mongo {
+      background: var(--mongo-dark);
+      padding: .75rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    .navbar-brand-mongo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+    }
+    .brand-leaf { color: var(--mongo-accent); font-size: 1.4rem; }
+    .nav-pill {
+      background: rgba(255,255,255,.12);
+      color: #fff !important;
+      border-radius: 20px;
+      padding: .3rem .9rem;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-pill:hover { background: rgba(255,255,255,.25); color: #fff !important; }
+    .nav-pill.active { background: var(--mongo-accent); color: var(--mongo-dark) !important; font-weight: 600; }
+
+    /* ── Stat cards ── */
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.1rem 1.4rem;
+      border-left: 4px solid var(--mongo-green);
+      box-shadow: 0 1px 4px rgba(0,0,0,.07);
+    }
+    .stat-card .stat-val  { font-size: 1.9rem; font-weight: 700; color: var(--mongo-dark); line-height: 1; }
+    .stat-card .stat-lbl  { font-size: .78rem; color: #6c757d; margin-top: .25rem; text-transform: uppercase; letter-spacing: .05em; }
+    .stat-card .stat-icon { font-size: 1.6rem; color: var(--mongo-green); opacity: .5; }
+
+    /* ── Table ── */
+    .table-mongo thead th {
+      background: var(--mongo-dark);
+      color: #fff;
+      font-weight: 600;
+      font-size: .83rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      border: none;
+    }
+    .table-mongo tbody tr { transition: background .15s; }
+    .table-mongo tbody tr:hover { background: var(--mongo-light); }
+    .table-mongo td { vertical-align: middle; font-size: .92rem; }
+
+    /* ── Badges ── */
+    .badge-cat {
+      background: var(--mongo-light);
+      color: var(--mongo-dark);
+      font-weight: 600;
+      font-size: .75rem;
+      border-radius: 20px;
+      padding: .2rem .65rem;
+    }
+
+    /* ── Buttons ── */
+    .btn-mongo {
+      background: var(--mongo-green);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background .2s, transform .1s;
+    }
+    .btn-mongo:hover { background: var(--mongo-dark); color: #fff; transform: translateY(-1px); }
+    .btn-mongo-outline {
+      border: 2px solid var(--mongo-green);
+      color: var(--mongo-dark);
+      background: transparent;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all .2s;
+    }
+    .btn-mongo-outline:hover { background: var(--mongo-green); color: #fff; }
+
+    /* ── Cards ── */
+    .card-mongo {
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    .card-mongo .card-header {
+      background: var(--mongo-dark);
+      color: #fff;
+      border-radius: 14px 14px 0 0 !important;
+      font-weight: 600;
+      padding: 1rem 1.5rem;
+    }
+
+    /* ── Search bar ── */
+    .search-bar .form-control:focus { border-color: var(--mongo-green); box-shadow: 0 0 0 .2rem rgba(19,170,82,.2); }
+
+    /* ── Toast / Alerts ── */
+    .alert-mongo-success { background: var(--mongo-light); border-left: 4px solid var(--mongo-green); color: var(--mongo-dark); }
+    .alert-mongo-danger  { background: #FFEBEE; border-left: 4px solid #C62828; color: #B71C1C; }
+
+    /* ── Footer ── */
+    .footer-mongo { background: var(--mongo-dark); color: rgba(255,255,255,.55); font-size: .8rem; padding: 1rem 0; margin-top: 3rem; }
+
+    /* ── Pill status ── */
+    .pill-active   { background:#DCFCE7; color:#166534; font-size:.75rem; border-radius:20px; padding:.15rem .6rem; font-weight:600; }
+    .pill-inactive { background:#FEE2E2; color:#991B1B; font-size:.75rem; border-radius:20px; padding:.15rem .6rem; font-weight:600; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-mongo d-flex align-items-center justify-content-between">
+  <a href="{% url 'lista' %}" class="navbar-brand-mongo">
+    <span class="brand-leaf">🍃</span>
+    TiendaMongo
+    <span style="font-size:.7rem;font-weight:400;opacity:.6;margin-left:.3rem;">+ Django</span>
+  </a>
+  <div class="d-flex gap-2 align-items-center">
+    <a href="{% url 'lista' %}" class="nav-pill {% if request.resolver_match.url_name == 'lista' %}active{% endif %}">
+      <i class="bi bi-grid"></i> Productos
+    </a>
+    <a href="{% url 'crear' %}" class="nav-pill {% if request.resolver_match.url_name == 'crear' %}active{% endif %}">
+      <i class="bi bi-plus-lg"></i> Nuevo
+    </a>
+  </div>
+</nav>
+
+<!-- MENSAJES -->
+<div class="container mt-3">
+  {% for msg in messages %}
+    <div class="alert alert-mongo-{% if msg.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show rounded-3" role="alert">
+      {{ msg }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- CONTENIDO -->
+<main class="container py-3">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer-mongo text-center">
+  TiendaMongo &nbsp;|&nbsp; Django + MongoDB &nbsp;|&nbsp; Práctica de clase 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

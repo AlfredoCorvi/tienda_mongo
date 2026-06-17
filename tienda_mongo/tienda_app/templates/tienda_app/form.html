@@ -1,0 +1,106 @@
+{% extends 'tienda_app/base.html' %}
+{% block titulo %}{{ titulo }} — TiendaMongo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'lista' %}" style="color:var(--mongo-green);">Productos</a></li>
+        <li class="breadcrumb-item active">{{ titulo }}</li>
+      </ol>
+    </nav>
+
+    <div class="card-mongo card">
+      <div class="card-header">
+        <i class="bi bi-{% if accion == 'crear' %}plus-circle{% else %}pencil-square{% endif %} me-2"></i>
+        {{ titulo }}
+      </div>
+      <div class="card-body p-4">
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <!-- SKU y Nombre -->
+          <div class="row g-3 mb-3">
+            <div class="col-sm-4">
+              <label class="form-label fw-semibold">{{ form.sku.label }}</label>
+              {{ form.sku }}
+              {% if form.sku.errors %}
+                <div class="invalid-feedback d-block">{{ form.sku.errors.0 }}</div>
+              {% endif %}
+              <div class="form-text">Código único del producto</div>
+            </div>
+            <div class="col-sm-8">
+              <label class="form-label fw-semibold">{{ form.nombre.label }}</label>
+              {{ form.nombre }}
+              {% if form.nombre.errors %}
+                <div class="invalid-feedback d-block">{{ form.nombre.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Categoría, Precio y Stock -->
+          <div class="row g-3 mb-3">
+            <div class="col-sm-4">
+              <label class="form-label fw-semibold">{{ form.categoria.label }}</label>
+              {{ form.categoria }}
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label fw-semibold">{{ form.precio.label }}</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                {{ form.precio }}
+              </div>
+              {% if form.precio.errors %}
+                <div class="invalid-feedback d-block">{{ form.precio.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="col-sm-4">
+              <label class="form-label fw-semibold">{{ form.stock.label }}</label>
+              {{ form.stock }}
+              {% if form.stock.errors %}
+                <div class="invalid-feedback d-block">{{ form.stock.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Activo -->
+          <div class="mb-4 p-3 rounded-3" style="background:#f8fdf9;border:1px solid #c8e6c9;">
+            <div class="form-check form-switch">
+              {{ form.activo }}
+              <label class="form-check-label fw-semibold ms-2" for="{{ form.activo.id_for_label }}">
+                {{ form.activo.label }}
+              </label>
+            </div>
+            <div class="form-text mt-1">Los productos inactivos no aparecen como disponibles en la tienda.</div>
+          </div>
+
+          <!-- Botones -->
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-mongo px-4">
+              <i class="bi bi-{% if accion == 'crear' %}plus-lg{% else %}check-lg{% endif %} me-1"></i>
+              {{ boton }}
+            </button>
+            <a href="{% url 'lista' %}" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left me-1"></i>Cancelar
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TIP MongoDB -->
+    <div class="mt-3 p-3 rounded-3 small" style="background:#e8f5e9;color:#1F6B3B;border-left:4px solid #13AA52;">
+      <strong>🍃 MongoDB:</strong>
+      {% if accion == 'crear' %}
+        Al guardar, Django insertará un nuevo documento en la colección <code>tienda_app_producto</code> de MongoDB.
+      {% else %}
+        Al guardar, Django actualizará el documento con <code>_id: {{ producto.pk }}</code> en MongoDB.
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
